@@ -1,9 +1,16 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-l="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Политика, согласие и правила — Konri’s Team</title>
+<script>
+(function(){var q=/[?&]lang=(ru|en)/.exec(location.search),l=q&&q[1];
+if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+if(l!=='ru'&&l!=='en')l=/^ru/i.test(navigator.language||'')?'ru':'en';
+var d=document.documentElement;d.setAttribute('data-l',l);d.lang=l;
+document.title=l==='ru'?'Политика, согласие и правила — Konri’s Team':'Privacy policy, consent and rules — Konri’s Team'})();
+</script>
 <style>
 :root{--bg:#14121c;--fg:#e8e6f0;--muted:#a49fb8;--acc:#ffb347;--line:#2e2a3d;--card:#1b1826}
 @media (prefers-color-scheme: light){:root{--bg:#f6f4fa;--fg:#1d1a28;--muted:#5d5873;--acc:#a35a00;--line:#d9d4e6;--card:#fff}}
@@ -15,18 +22,27 @@ h1{font-size:1.6rem;margin:.2em 0 .4em}
 h2{font-size:1.25rem;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
 h3{font-size:1.05rem;margin:1.4em 0 .3em}
 nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 4px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.lang a{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;margin-left:6px}
+html[data-l=ru] .lang a[data-l=ru],html[data-l=en] .lang a[data-l=en]{background:var(--acc);color:#14121c;border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
 .muted{color:var(--muted);font-size:.92rem}
-.ph{background:rgba(255,179,71,.18);border-radius:4px;padding:0 4px}
 ul,ol{padding-left:1.3em}
 li{margin:.2em 0}
+html[data-l=ru] .en,html[data-l=en] .ru{display:none}
 </style>
 </head>
 <body>
 <main>
-<p><a href="./">← На главную</a></p>
+<div class="top">
+<p><a href="./" class="ru">← На главную</a><a href="./" class="en">← Back to the site</a></p>
+<p class="lang"><a href="?lang=ru" data-l="ru">RU</a><a href="?lang=en" data-l="en">EN</a></p>
+</div>
+
+<!-- ===================== РУССКИЙ ===================== -->
+<div class="ru">
 <h1>Политика, согласие и правила сайта Konri’s Team</h1>
-<p class="muted">Редакция от 3 ноября 2026 г. (обновлена) Сайт — некоммерческий фанатский проект.</p>
+<p class="muted">Редакция от 1 декабря 2026 г. Сайт — некоммерческий фанатский проект.</p>
 <nav>
   <a href="#policy">1. Политика обработки персональных данных</a>
   <a href="#consent">2. Согласие на обработку данных</a>
@@ -36,75 +52,75 @@ li{margin:.2em 0}
 <h2 id="policy">1. Политика обработки персональных данных</h2>
 
 <h3>1.1. Оператор</h3>
-<p>Оператор персональных данных — Орлов Иннокентий Александрович, физическое лицо, ведущее сайт как некоммерческий проект. Контакт для обращений: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
+<p>Оператор персональных данных — владелец сайта Konri’s Team, физическое лицо, ведущее сайт как некоммерческий проект. Контакт для обращений: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
 
 <h3>1.2. Какие данные и зачем</h3>
-<p>Данные обрабатываются только чтобы работали функции сайта: комментарии, форум, личные сообщения, профили, лайки, модерация и защита от спама.</p>
+<p>На сайте осталась одна пользовательская функция — комментарии. Данные обрабатываются только чтобы она работала: показывать комментарии и ответы, лайки, прикреплённые файлы, а также для модерации и защиты от спама.</p>
 <ul>
   <li><b>При входе через GitHub:</b> идентификатор пользователя, GitHub-логин, имя и ссылка на аватар из вашего публичного профиля GitHub. Адрес электронной почты вашего GitHub-аккаунта передаётся сайту сервисом GitHub и хранится в системе входа (Supabase Auth); он нужен только для входа и идентификации и не показывается другим пользователям.</li>
   <li><b>Без входа (анонимная сессия):</b> случайный технический идентификатор сессии; указанный вами ник.</li>
-  <li><b>Профиль (необязательно):</b> отображаемое имя, статус, текст «О себе», аватар, цвет ника, настройки приватности.</li>
-  <li><b>Контент и действия, которые вы создаёте:</b> комментарии, темы и ответы на форуме, лайки, записи на стене, личные сообщения, загруженные файлы, список заблокированных вами пользователей.</li>
-  <li><b>Социальные и игровые функции:</b> заявки и связи с другими пользователями (друзья, «пары»), игровая статистика, результаты и вызовы в мини-играх, уведомления.</li>
-  <li><b>Служебные данные:</b> время последней активности (индикатор «онлайн»), время создания записей, статус блокировки, если он применён.</li>
+  <li><b>Контент и действия, которые вы создаёте:</b> комментарии и ответы (текст, ник или логин, время), лайки, прикреплённые вами файлы (фото, видео, музыка).</li>
+  <li><b>Служебные данные:</b> время создания записей, статус и причина блокировки, если она применена.</li>
   <li><b>Технические данные:</b> IP-адрес и сведения о браузере, которые автоматически получают сервисы, перечисленные в п. 1.5 (в журналах серверов этих сервисов).</li>
 </ul>
 <p>Специальные категории данных (здоровье, убеждения и т. п.) и биометрия сайтом не запрашиваются. Просим не публиковать такие сведения о себе и о других людях.</p>
 
-<h3>1.3. Основание обработки</h3>
+<h3>1.3. Отключённые функции</h3>
+<p>Раньше на сайте были профили, форум, личные сообщения, стена, друзья и «пары», мини-игры, уведомления, индикатор «онлайн» и поиск GIF. Эти функции отключены. Мы не используем связанные с ними данные и не показываем их на сайте. Пока такие данные не удалены, они могут оставаться в базе. Чтобы их удалили, воспользуйтесь кнопкой «Удалить аккаунт» (п. 1.5) или напишите на <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
+
+<h3>1.4. Основание обработки</h3>
 <p>Ваше согласие (ст. 6 и 9 Федерального закона № 152-ФЗ «О персональных данных»). Согласие даётся отметкой в окне, которое появляется перед входом или первой отправкой данных. Текст согласия — в <a href="#consent">разделе 2</a>.</p>
 
-<h3>1.4. Действия с данными и сроки</h3>
-<p>Сбор, запись, хранение, уточнение, использование, передача исполнителям, указанным в п. 1.5, удаление. Данные хранятся, пока вы пользуетесь сайтом, и удаляются после:</p>
+<h3>1.5. Действия с данными и сроки</h3>
+<p>Сбор, запись, хранение, уточнение, использование, передача исполнителям, указанным в п. 1.6, удаление. Данные хранятся, пока вы пользуетесь сайтом, и удаляются после:</p>
 <ul>
-  <li>удаления вами записи, сообщения или профиля;</li>
-  <li>удаления аккаунта: в «Профиль → 🗑 Удалить аккаунт» удаляются профиль, комментарии, сообщения, записи, связи, статистика, лайки, уведомления и загруженные вами файлы. Это необратимо;</li>
+  <li>удаления вами своего комментария;</li>
+  <li>удаления аккаунта: вошедшие через GitHub могут нажать «Удалить аккаунт» в блоке комментариев. Будут удалены комментарии, лайки и загруженные вами файлы, а также данные отключённых функций, если они у вас были. Это необратимо;</li>
   <li>вашего обращения с просьбой удалить данные или отозвать согласие;</li>
   <li>удаления записи модератором по правилам сайта.</li>
 </ul>
 <p>Неактивные анонимные сессии могут быть удалены без уведомления.</p>
 
-<h3>1.5. Где хранятся данные и кому они передаются</h3>
+<h3>1.6. Где хранятся данные и кому они передаются</h3>
 <div class="card">
-  <p><b>Важно знать.</b> Основная база сайта (аккаунты, профили, комментарии, форум, личные сообщения, файлы) размещена в облачном сервисе <b>Supabase</b>. Его серверы находятся <b>за пределами Российской Федерации</b>. Нажимая «Согласен», вы соглашаетесь на передачу ваших данных на эти серверы.</p>
+  <p><b>Важно знать.</b> Основная база сайта (аккаунты, комментарии, файлы) размещена в облачном сервисе <b>Supabase</b>. Его серверы находятся <b>за пределами Российской Федерации</b>. Нажимая «Согласен», вы соглашаетесь на передачу ваших данных на эти серверы.</p>
 </div>
 <ul>
-  <li><b>GitHub Pages / GitHub</b> — хостинг страниц сайта и вход через аккаунт GitHub. Правила: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</li>
+  <li><b>GitHub Pages / GitHub</b> — хостинг страниц сайта и вход через аккаунт GitHub. Аватары вошедших пользователей загружаются с серверов GitHub, и GitHub получает ваш IP-адрес. Правила: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</li>
   <li><b>Supabase</b> — база данных, авторизация, файловое хранилище.</li>
   <li><b>GoatCounter</b> — счётчик посещений без cookie.</li>
-  <li><b>Браузерные уведомления</b> — только если вы сами разрешите их в браузере; разрешение можно отозвать в настройках браузера.</li>
-  <li><b>Klipy</b> — подбор GIF; при открытии поиска GIF туда отправляются ваш запрос и случайный идентификатор.</li>
   <li><b>jsDelivr (CDN)</b> — доставка скрипта библиотеки supabase-js; при загрузке получает ваш IP-адрес.</li>
+  <li><b>Google Drive</b> — по кнопке «Скачать мод» вы переходите на сторонний сервис, на который наша политика не распространяется.</li>
 </ul>
 <p>Мы не продаём данные и не передаём их третьим лицам в рекламных целях. Данные могут быть раскрыты государственным органам в случаях, предусмотренных законом.</p>
 
-<h3>1.6. Личные сообщения</h3>
-<p>Личные сообщения хранятся в базе в открытом виде и не защищены сквозным шифрованием. Технически к ним может получить доступ владелец проекта Supabase. Мы не читаем их без причины, но можем ознакомиться с содержанием, если получена жалоба или этого требует закон. Не передавайте через сайт пароли, платёжные и иные чувствительные данные.</p>
+<h3>1.7. Прикреплённые файлы</h3>
+<p>Файлы, которые вы прикрепляете к комментариям, доступны всем, у кого есть ссылка. Фото и видео могут содержать метаданные (например, место съёмки). Мы их не удаляем, поэтому проверяйте файлы перед отправкой.</p>
 
-<h3>1.7. Cookie и локальное хранилище</h3>
-<p>Сайт не использует рекламные cookie и трекеры. В локальном хранилище браузера сохраняются технические данные: язык и тема оформления, согласие с этой политикой, токен вашей сессии, идентификатор для GIF-поиска. Их можно удалить в настройках браузера, но тогда вход и согласие придётся подтвердить заново.</p>
+<h3>1.8. Cookie и локальное хранилище</h3>
+<p>Сайт не использует рекламные cookie и трекеры. В локальном хранилище браузера сохраняются технические данные: язык и тема оформления, согласие с этой политикой, токен вашей сессии, черновики комментариев, настройки звука. Их можно удалить в настройках браузера, но тогда вход и согласие придётся подтвердить заново.</p>
 
-<h3>1.8. Ваши права</h3>
-<p>Вы вправе запросить сведения об обработке ваших данных, потребовать их уточнить, заблокировать или удалить, а также отозвать согласие. Аккаунт, вошедший через GitHub, можно удалить самостоятельно кнопкой «Удалить аккаунт» в окне профиля. Для остальных запросов (в том числе по данным анонимной сессии) напишите на <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a> с темой «Персональные данные» и укажите ваш GitHub-логин или ник и ссылку на запись, если вопрос касается конкретной записи. Ответ — в срок, установленный законом. Вы также вправе обратиться в Роскомнадзор.</p>
+<h3>1.9. Ваши права</h3>
+<p>Вы вправе запросить сведения об обработке ваших данных, потребовать их уточнить, заблокировать или удалить, а также отозвать согласие. Аккаунт, вошедший через GitHub, можно удалить самостоятельно кнопкой «Удалить аккаунт» в блоке комментариев. Для остальных запросов (в том числе по данным анонимной сессии) напишите на <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a> с темой «Персональные данные» и укажите ваш GitHub-логин или ник и ссылку на запись, если вопрос касается конкретной записи. Ответ — в срок, установленный законом. Вы также вправе обратиться в Роскомнадзор.</p>
 
-<h3>1.9. Меры защиты</h3>
+<h3>1.10. Меры защиты</h3>
 <p>Доступ к данным ограничивается правилами доступа базы (Row Level Security); передача данных идёт по HTTPS. Абсолютной безопасности в интернете не бывает. О серьёзной утечке мы сообщим в установленном порядке.</p>
 
-<h3>1.10. Возраст</h3>
+<h3>1.11. Возраст</h3>
 <p>Сайт предназначен для лиц <b>от 14 лет</b>. Если вам меньше 14 лет, не регистрируйтесь и не оставляйте персональные данные без согласия родителя или законного представителя. Возрастная категория информации сайта: <b>16+</b>.</p>
 
-<h3>1.11. Изменения</h3>
+<h3>1.12. Изменения</h3>
 <p>Политика может меняться. Актуальная редакция всегда на этой странице. При существенных изменениях согласие будет запрошено повторно.</p>
 
 <h2 id="consent">2. Согласие на обработку персональных данных</h2>
 <div class="card">
-<p>Я, пользователь сайта Konri’s Team, действуя свободно, своей волей и в своём интересе, даю Орлов Иннокентий Александрович (контакт: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>) согласие на обработку моих персональных данных на следующих условиях:</p>
+<p>Я, пользователь сайта Konri’s Team, действуя свободно, своей волей и в своём интересе, даю владельцу сайта (контакт: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>) согласие на обработку моих персональных данных на следующих условиях:</p>
 <ol>
-  <li><b>Цель:</b> предоставление функций сайта — вход, комментарии, форум, личные сообщения, профили, лайки, загрузка файлов, модерация и защита от злоупотреблений.</li>
-  <li><b>Данные:</b> идентификатор пользователя, адрес электронной почты, GitHub-логин, имя и аватар из аккаунта GitHub, указанные мной ник, имя, статус, «О себе», цвет ника; тексты и файлы, которые я публикую или отправляю; время активности; технические данные (IP-адрес, сведения о браузере) в журналах сервисов, перечисленных в Политике.</li>
+  <li><b>Цель:</b> предоставление функции комментариев — вход, комментарии и ответы, лайки, загрузка файлов, модерация и защита от злоупотреблений.</li>
+  <li><b>Данные:</b> идентификатор пользователя, адрес электронной почты, GitHub-логин, имя и аватар из аккаунта GitHub, указанный мной ник; тексты и файлы, которые я публикую; технические данные (IP-адрес, сведения о браузере) в журналах сервисов, перечисленных в Политике.</li>
   <li><b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача, блокирование, удаление.</li>
   <li><b>Трансграничная передача:</b> я понимаю, что данные хранятся и обрабатываются сервисом Supabase на серверах за пределами Российской Федерации, и согласен на такую передачу. Мне известно, что законодательство этих стран может не обеспечивать такую же защиту данных, как российское.</li>
-  <li><b>Публичность:</b> я понимаю, что комментарии, темы форума, ник, аватар, а также содержимое профиля, которое я сделал публичным, видны другим посетителям сайта.</li>
+  <li><b>Публичность:</b> я понимаю, что комментарии, ник, аватар и прикреплённые мной файлы видны другим посетителям сайта.</li>
   <li><b>Срок:</b> пока я пользуюсь сайтом, до удаления мной данных или до отзыва согласия.</li>
   <li><b>Отзыв:</b> согласие можно отозвать, написав на <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>. После отзыва данные будут удалены в срок, установленный законом, кроме случаев, когда закон требует их хранения.</li>
   <li>Я ознакомился с <a href="#policy">Политикой обработки персональных данных</a> и <a href="#rules">Правилами сайта</a>.</li>
@@ -131,12 +147,149 @@ li{margin:.2em 0}
 <p>Если вы считаете, что на сайте размещено нарушающее закон или ваши права, напишите на <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>. Укажите ссылку на материал, суть нарушения, и (для правообладателей) документы, подтверждающие права. Обращение рассматривается без неоправданной задержки; нарушающий материал удаляется.</p>
 
 <h3>3.4. Загрузка файлов</h3>
-<p>Можно загружать до 4 файлов, до 20 МБ каждый. Загружая файл, вы подтверждаете, что имеете право на его публикацию. Файлы доступны всем, у кого есть ссылка.</p>
+<p>К комментарию можно прикрепить только фото, видео и музыку: png, jpg, webp, avif, mp4, webm, mov, mp3, ogg, wav, m4a, aac, flac. До 4 файлов, до 20 МБ каждый. Загружая файл, вы подтверждаете, что имеете право на его публикацию. Файлы доступны всем, у кого есть ссылка.</p>
 
-<h3>3.5. Ответственность</h3>
+<h3>3.5. Скачивание мода</h3>
+<p>Мод бесплатный и предоставляется «как есть». Ссылка на скачивание ведёт на сторонний сервис; за его работу и правила мы не отвечаем.</p>
+
+<h3>3.6. Ответственность</h3>
 <p>Вы несёте ответственность за свой контент. Администрация не гарантирует бесперебойную работу сайта и вправе изменить или закрыть любую его часть.</p>
+</div>
 
+<!-- ===================== ENGLISH ===================== -->
+<div class="en">
+<h1>Privacy policy, consent and rules of the Konri’s Team website</h1>
+<p class="muted">Version of 1 December 2026. This site is a non-commercial fan project.</p>
+<nav>
+  <a href="#policy-en">1. Personal data processing policy</a>
+  <a href="#consent-en">2. Consent to data processing</a>
+  <a href="#rules-en">3. Site rules</a>
+</nav>
+
+<h2 id="policy-en">1. Personal data processing policy</h2>
+
+<h3>1.1. Operator</h3>
+<p>The personal data operator is the owner of the Konri’s Team website, an individual running the site as a non-commercial project. Contact for requests: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
+
+<h3>1.2. What data is processed and why</h3>
+<p>Comments are the only user feature left on the site. Data is processed only to make it work: showing comments and replies, likes and attached files, and for moderation and spam protection.</p>
+<ul>
+  <li><b>When you sign in with GitHub:</b> your user ID, GitHub login, name and avatar link from your public GitHub profile. The email address of your GitHub account is passed to the site by GitHub and kept in the sign-in system (Supabase Auth). It is used only for signing in and identification and is never shown to other users.</li>
+  <li><b>Without signing in (anonymous session):</b> a random technical session ID and the nickname you enter.</li>
+  <li><b>Content and actions you create:</b> comments and replies (text, nickname or login, time), likes, and files you attach (photos, video, music).</li>
+  <li><b>Service data:</b> the time records were created, and the ban status and reason if one was applied.</li>
+  <li><b>Technical data:</b> your IP address and browser details, which the services listed in section 1.6 receive automatically (in those services’ server logs).</li>
+</ul>
+<p>The site does not ask for special categories of data (health, beliefs, etc.) or biometrics. Please do not publish such information about yourself or other people.</p>
+
+<h3>1.3. Disabled features</h3>
+<p>The site used to have profiles, a forum, private messages, a wall, friends and “couples”, mini-games, notifications, an “online” indicator and GIF search. These features are switched off. We do not use data related to them and do not show it on the site. Until such data is deleted, it may remain in the database. To have it deleted, use the “Delete account” button (section 1.5) or write to <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
+
+<h3>1.4. Legal basis</h3>
+<p>Your consent (Articles 6 and 9 of Russian Federal Law No. 152-FZ “On Personal Data”). Consent is given by ticking a box in the window that appears before you sign in or first submit data. The consent text is in <a href="#consent-en">section 2</a>.</p>
+
+<h3>1.5. Actions with data and retention</h3>
+<p>Collection, recording, storage, updating, use, transfer to the providers listed in section 1.6, and deletion. Data is kept while you use the site and is deleted after:</p>
+<ul>
+  <li>you delete your comment;</li>
+  <li>you delete your account: if you signed in with GitHub, press “Delete account” in the comments block. Your comments, likes and uploaded files are deleted, together with data from the disabled features if you had any. This cannot be undone;</li>
+  <li>you ask us to delete your data or withdraw your consent;</li>
+  <li>a moderator removes a record under the site rules.</li>
+</ul>
+<p>Inactive anonymous sessions may be deleted without notice.</p>
+
+<h3>1.6. Where data is stored and who receives it</h3>
+<div class="card">
+  <p><b>Important.</b> The site’s main database (accounts, comments, files) is hosted in the cloud service <b>Supabase</b>. Its servers are located <b>outside the Russian Federation</b>. By clicking “I agree” you agree to your data being transferred to these servers.</p>
+</div>
+<ul>
+  <li><b>GitHub Pages / GitHub</b> — hosting of the site’s pages and sign-in with a GitHub account. Avatars of signed-in users are loaded from GitHub’s servers, so GitHub receives your IP address. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</li>
+  <li><b>Supabase</b> — database, authentication and file storage.</li>
+  <li><b>GoatCounter</b> — a cookie-free visit counter.</li>
+  <li><b>jsDelivr (CDN)</b> — delivers the supabase-js library script and receives your IP address when it loads.</li>
+  <li><b>Google Drive</b> — the “Download the mod” button takes you to a third-party service that this policy does not cover.</li>
+</ul>
+<p>We do not sell data and do not pass it to third parties for advertising. Data may be disclosed to government authorities where the law requires it.</p>
+
+<h3>1.7. Attached files</h3>
+<p>Files you attach to comments are available to anyone who has the link. Photos and videos may contain metadata (for example, where they were taken). We do not remove it, so please check your files before sending them.</p>
+
+<h3>1.8. Cookies and local storage</h3>
+<p>The site uses no advertising cookies or trackers. Your browser’s local storage keeps technical data: language and theme, your consent to this policy, your session token, comment drafts and sound settings. You can delete them in your browser settings, but then you will have to sign in and give consent again.</p>
+
+<h3>1.9. Your rights</h3>
+<p>You may ask for information about how your data is processed, require it to be corrected, blocked or deleted, and withdraw your consent. An account signed in with GitHub can be deleted by yourself with the “Delete account” button in the comments block. For other requests (including data of an anonymous session) write to <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a> with the subject “Personal data”, and give your GitHub login or nickname and a link to the record if your question is about a specific one. We will reply within the period set by law. You may also contact Roskomnadzor, the Russian data protection authority.</p>
+
+<h3>1.10. Security measures</h3>
+<p>Access to data is restricted by the database’s access rules (Row Level Security), and data is sent over HTTPS. There is no absolute security on the internet. We will report a serious breach as required.</p>
+
+<h3>1.11. Age</h3>
+<p>The site is intended for people <b>aged 14 and over</b>. If you are under 14, do not register and do not leave personal data without the consent of a parent or legal guardian. The site’s content rating is <b>16+</b>.</p>
+
+<h3>1.12. Changes</h3>
+<p>This policy may change. The current version is always on this page. If the changes are significant, consent will be requested again.</p>
+
+<h2 id="consent-en">2. Consent to personal data processing</h2>
+<div class="card">
+<p>I, a user of the Konri’s Team website, acting freely, of my own will and in my own interest, give the website owner (contact: <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>) my consent to the processing of my personal data on the following terms:</p>
+<ol>
+  <li><b>Purpose:</b> providing the comments feature — signing in, comments and replies, likes, file uploads, moderation and protection against abuse.</li>
+  <li><b>Data:</b> user ID, email address, GitHub login, name and avatar from my GitHub account, the nickname I enter; texts and files I publish; technical data (IP address, browser details) in the logs of the services listed in the Policy.</li>
+  <li><b>Actions:</b> collection, recording, systematisation, accumulation, storage, updating, use, transfer, blocking, deletion.</li>
+  <li><b>Cross-border transfer:</b> I understand that my data is stored and processed by Supabase on servers outside the Russian Federation and I agree to this transfer. I am aware that the laws of those countries may not protect data as well as Russian law does.</li>
+  <li><b>Publicity:</b> I understand that my comments, nickname, avatar and the files I attach are visible to other visitors of the site.</li>
+  <li><b>Term:</b> while I use the site, until I delete my data or withdraw consent.</li>
+  <li><b>Withdrawal:</b> I can withdraw consent by writing to <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>. After withdrawal my data will be deleted within the period set by law, unless the law requires it to be kept.</li>
+  <li>I have read the <a href="#policy-en">Personal data processing policy</a> and the <a href="#rules-en">Site rules</a>.</li>
+</ol>
+<p class="muted">Consent is given electronically by ticking “I agree” in the window on the site.</p>
+</div>
+
+<h2 id="rules-en">3. Site rules</h2>
+<p>This site is a place for fans of Friday Night Funkin’ and the Tankman’s Night Missions mod. It is not affiliated with The Funkin’ Crew Inc. and is not official. By using the site you accept these rules.</p>
+
+<h3>3.1. What you must not post or send</h3>
+<ul>
+  <li>Material prohibited by the law of the Russian Federation: calls to extremism and terrorism, pornography, drug propaganda, encouragement of suicide, calls to violence, and similar.</li>
+  <li>Insults, bullying, threats, and hate speech on any ground.</li>
+  <li>Other people’s personal data (addresses, phone numbers, documents, photos without the person’s consent), known as doxxing.</li>
+  <li>Content that infringes copyright: cracked games, paid content, other people’s work without the author’s permission.</li>
+  <li>Spam, advertising, fraud, malicious files and links.</li>
+</ul>
+
+<h3>3.2. Moderation</h3>
+<p>Administrators may delete content and restrict access (ban) without warning if the content breaks these rules or the law. You can appeal a decision by writing to <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>.</p>
+
+<h3>3.3. Complaints and rights holders’ requests</h3>
+<p>If you believe the site hosts material that breaks the law or your rights, write to <a href="mailto:www.kesha29@gmail.com">www.kesha29@gmail.com</a>. Give a link to the material, describe the violation, and (for rights holders) attach documents that prove your rights. We review requests without undue delay and remove infringing material.</p>
+
+<h3>3.4. Uploading files</h3>
+<p>You can attach only photos, video and music to a comment: png, jpg, webp, avif, mp4, webm, mov, mp3, ogg, wav, m4a, aac, flac. Up to 4 files, 20 MB each. By uploading a file you confirm you have the right to publish it. Files are available to anyone who has the link.</p>
+
+<h3>3.5. Downloading the mod</h3>
+<p>The mod is free and provided “as is”. The download link leads to a third-party service; we are not responsible for how it works or for its rules.</p>
+
+<h3>3.6. Liability</h3>
+<p>You are responsible for your content. The administration does not guarantee uninterrupted operation of the site and may change or close any part of it.</p>
+</div>
 
 </main>
+<script>
+(function(){
+var d=document.documentElement;
+function fix(){var h=(location.hash||'').slice(1),en=d.getAttribute('data-l')==='en',m=/^(policy|consent|rules)(-en)?$/.exec(h);
+if(!m)return;var id=en?m[1]+'-en':m[1],e=document.getElementById(id);if(e)e.scrollIntoView()}
+fix();window.addEventListener('hashchange',fix);
+var L=document.querySelectorAll('.lang a');
+for(var i=0;i<L.length;i++)L[i].addEventListener('click',function(ev){
+  ev.preventDefault();var l=this.getAttribute('data-l');
+  d.setAttribute('data-l',l);d.lang=l;
+  document.title=l==='ru'?'Политика, согласие и правила — Konri’s Team':'Privacy policy, consent and rules — Konri’s Team';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  try{history.replaceState(null,'','?lang='+l+(location.hash||''))}catch(e){}
+  window.scrollTo(0,0);
+});
+})();
+</script>
 </body>
 </html>
