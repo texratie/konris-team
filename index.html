@@ -1433,9 +1433,9 @@ function render(){
   else if(!G.length)h='<p style="margin:0">'+(ru()?'Список целей скоро появится.':'The goal list will appear soon.')+'</p>';
   else{
     h+='<div class="grow gall"><span>'+(ru()?'Общая готовность':'Overall progress')+'</span><span id="gAllP">'+avg()+'%</span></div>'+bar(avg(),'gAllB');
-    G.forEach(function(g){
+    if(a)G.forEach(function(g){
       h+='<div class="grow"><span>'+(g.percent>=100?'✔ ':'')+E(ttl(g))+'</span><span id="gP'+g.id+'">'+g.percent+'%</span></div>'+bar(g.percent,'gB'+g.id);
-      if(a)h+='<div class="gadm"><input type="range" min="0" max="100" step="1" value="'+g.percent+'" data-g="'+g.id+'"><a class="ndel" data-del="'+g.id+'">'+(ru()?'удалить':'delete')+'</a></div>';
+      h+='<div class="gadm"><input type="range" min="0" max="100" step="1" value="'+g.percent+'" data-g="'+g.id+'"><a class="ndel" data-del="'+g.id+'">'+(ru()?'удалить':'delete')+'</a></div>';
     });
   }
   if(a){
