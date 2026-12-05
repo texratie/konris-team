@@ -1,0 +1,24 @@
+{
+  "tracks": [
+    {
+      "file": "Inst.mp3",
+      "title": "Home Run (Instrumental)",
+      "artist": "RaZor"
+    },
+    {
+      "file": "Inst-bf.mp3",
+      "title": "Home Run (BF Mix) (Instrumental)",
+      "artist": "Stas0n"
+    },
+    {
+      "file": "Inst-pico.mp3",
+      "title": "Home Run (Pico Mix) (Instrumental)",
+      "artist": "Gerxi"
+    },
+    {
+      "file": "Inst-erect.mp3",
+      "title": "Home Run Erect (Instrumental)",
+      "artist": "Gerxi"
+    }
+  ]
+}
